@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ea580c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Voz & Violão" />
+  <meta name="description" content="Voz & Violão — Músicas cifradas e simplificadas para iniciantes no violão, com letra completa, mudança de tom e rolagem automática." />
+  <title>Voz & Violão — Cifras Simplificadas</title>
+  <link id="pwa-manifest" rel="manifest" />
+  <link id="apple-icon" rel="apple-touch-icon" />
+  <style>
+    :root {
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --secondary: #f59e0b;
+      --accent: #10b981;
+      --purple: #8b5cf6;
+      --pink: #ec4899;
+      --bg: #fffbeb;
+      --card: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #fed7aa;
+      --chord-bg: #fff7ed;
+      --chord-text: #c2410c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 92px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ea580c 0%, #d97706 50%, #dc2626 100%);
+      color: white;
+      padding: 16px 16px 20px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 6px 20px rgba(234, 88, 12, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: #fffbeb;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+      border: 2px solid rgba(255,255,255,0.85);
+      flex-shrink: 0;
+    }
+
+    .logo-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .logo h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .logo p {
+      font-size: 0.78rem;
+      opacity: 0.94;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-header {
+      background: white;
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+      transition: transform 0.15s;
+    }
+
+    .btn-header:active {
+      transform: scale(0.96);
+    }
+
+    .btn-install {
+      background: #10b981;
+      color: white;
+      display: none;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 15px 46px 15px 18px;
+      border-radius: 18px;
+      border: 2px solid #fdba74;
+      background: white;
+      font-size: 1rem;
+      color: var(--text);
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.08);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #fed7aa;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-weight: bold;
+      color: var(--primary-dark);
+      cursor: pointer;
+      display: none;
+    }
+
+    .btn-web-search {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: white;
+      border: none;
+      border-radius: 18px;
+      padding: 0 18px;
+      min-height: 52px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+      white-space: nowrap;
+    }
+
+    .btn-web-search:active {
+      transform: scale(0.98);
+    }
+
+    .web-source-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .web-source-bar select {
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #fdba74;
+      background: white;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .chips-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .chips-row::-webkit-scrollbar { display: none; }
+
+    .chip {
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 2px solid #fed7aa;
+      background: white;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.28);
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .song-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .song-card {
+      background: white;
+      border-radius: 18px;
+      padding: 15px;
+      border: 2px solid #ffedd5;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.15s;
+    }
+
+    .song-card:hover {
+      border-color: #fb923c;
+      transform: translateY(-2px);
+    }
+
+    .song-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ffedd5, #fed7aa);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .song-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .song-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+
+    .song-artist {
+      font-size: 0.84rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 6px;
+    }
+
+    .song-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+
+    .badge-key { background: #dbeafe; color: #1d4ed8; }
+    .badge-easy { background: #dcfce7; color: #15803d; }
+    .badge-cat { background: #f3e8ff; color: #7e22ce; }
+    .badge-custom { background: #fce7f3; color: #be185d; }
+
+    .fav-btn {
+      background: #fff7ed;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .viewer {
+      display: none;
+    }
+
+    .viewer.active {
+      display: block;
+    }
+
+    .back-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .viewer-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-back {
+      background: white;
+      border: 2px solid #fdba74;
+      color: var(--primary-dark);
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-viewer-web {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: white;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.25);
+    }
+
+    .song-header-card {
+      background: white;
+      border-radius: 22px;
+      padding: 18px;
+      border: 2px solid #fed7aa;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    }
+
+    .song-header-card h2 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .song-header-card .artist-sub {
+      font-size: 1rem;
+      color: var(--primary-dark);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .rhythm-box {
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border: 1.5px solid #6ee7b7;
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .transpose-panel {
+      background: white;
+      border-radius: 20px;
+      padding: 14px;
+      border: 2px solid #fed7aa;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .transpose-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-tone {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    .key-display {
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      color: #1e40af;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      min-width: 88px;
+      text-align: center;
+    }
+
+    .diagrams-section {
+      background: white;
+      border-radius: 20px;
+      padding: 14px;
+      border: 2px solid #fed7aa;
+      margin-bottom: 14px;
+    }
+
+    .diagrams-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .diagrams-grid {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .chord-diagram-card {
+      background: #fff7ed;
+      border: 1.5px solid #fdba74;
+      border-radius: 14px;
+      padding: 8px 10px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .chord-diagram-name {
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .cifra-sheet {
+      background: white;
+      border-radius: 22px;
+      padding: 20px 16px;
+      border: 2px solid #fed7aa;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      overflow-x: auto;
+    }
+
+    .cifra-content {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 16px;
+      line-height: 1.55;
+      white-space: pre;
+      color: #1c1917;
+    }
+
+    .chord-line {
+      color: #dc2626;
+      font-weight: 900;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: #fef3c7;
+      color: #b45309;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin: 6px 0;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 2px solid #fed7aa;
+      padding: 10px 14px;
+      display: none;
+      justify-content: center;
+      z-index: 60;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+    }
+
+    .bottom-bar.active {
+      display: flex;
+    }
+
+    .bottom-inner {
+      max-width: 960px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-scroll {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      padding: 13px 18px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-scroll.scrolling {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    }
+
+    .control-pill {
+      display: flex;
+      align-items: center;
+      background: #fff7ed;
+      border: 1.5px solid #fdba74;
+      border-radius: 14px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .pill-btn {
+      background: white;
+      border: 1px solid #fed7aa;
+      color: var(--primary-dark);
+      font-weight: 900;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .pill-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 0 6px;
+      color: var(--text);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      background: white;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      border: 3px solid #fdba74;
+    }
+
+    .modal h3 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+      color: var(--primary-dark);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px solid #fed7aa;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .form-group textarea {
+      font-family: "Courier New", monospace;
+      min-height: 160px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-weight: 800;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: #f5f5f4;
+      color: var(--muted);
+      border: none;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .web-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      background: #f3e8ff;
+      color: #6b21a8;
+      border: 1px solid #d8b4fe;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <div class="logo" onclick="goHome()" style="cursor:pointer">
+        <div class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <rect width="120" height="120" rx="24" fill="#fffbeb"/>
+            <circle cx="60" cy="64" r="36" fill="none" stroke="#ea580c" stroke-width="6"/>
+            <path d="M55 20h10v28c8 3 14 10 14 19 0 12-8 23-19 23s-19-11-19-23c0-9 6-16 14-19V20z" fill="#d97706" stroke="#7c2d12" stroke-width="3"/>
+            <circle cx="60" cy="64" r="7" fill="#7c2d12"/>
+            <path d="M24 58c18-10 54-10 72 4" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="88" cy="34" r="5" fill="#ea580c"/>
+            <path d="M93 34V21l9-3v13" fill="none" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Voz & Violão</h1>
+          <p id="header-subtitle">Cifras Simplificadas</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="install-pwa-btn" class="btn-header btn-install" onclick="installPWA()">📲 Instalar App</button>
+        <button class="btn-header" onclick="openAddModal()">➕ Adicionar Cifra</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home-view">
+      <div class="search-row">
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Buscar música ou artista..." oninput="handleSearch()" />
+          <button id="clear-search" class="search-clear" onclick="clearSearch()">✕</button>
+        </div>
+        <button type="button" class="btn-web-search" onclick="searchBeginnerSimplified()">
+          🌐 Buscar Simplificada
+        </button>
+      </div>
+
+      <div class="web-source-bar">
+        <span>Busca na web focada em acordes fáceis para iniciante</span>
+        <label>
+          Onde buscar:
+          <select id="web-source-select">
+            <option value="google">Google</option>
+            <option value="cifraclub">Cifra Club</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="chips-row" id="category-chips">
+        <button class="chip active" data-cat="Todos" onclick="setCategory('Todos', this)">🎵 Todas</button>
+        <button class="chip" data-cat="Favoritas" onclick="setCategory('Favoritas', this)">⭐ Favoritas</button>
+        <button class="chip" data-cat="Modão Raiz" onclick="setCategory('Modão Raiz', this)">🤠 Modão Raiz</button>
+        <button class="chip" data-cat="Anos 90/2000" onclick="setCategory('Anos 90/2000', this)">📻 Clássicos 90/2000</button>
+        <button class="chip" data-cat="Universitário" onclick="setCategory('Universitário', this)">🍻 Universitário</button>
+        <button class="chip" data-cat="Adicionadas" onclick="setCategory('Adicionadas', this)">🌐 Minhas Cifras</button>
+      </div>
+
+      <div class="stats-bar">
+        <span id="results-count">Mostrando músicas</span>
+        <span style="color:#15803d">✔ Letra e Cifra Completas</span>
+      </div>
+
+      <div class="song-list" id="song-list"></div>
+    </section>
+
+    <section id="viewer-view" class="viewer">
+      <div class="back-bar">
+        <button class="btn-back" onclick="goHome()">← Voltar à Lista</button>
+        <div class="viewer-actions">
+          <button type="button" class="btn-viewer-web" onclick="searchCurrentSongBeginner()">
+            🌐 Cifra Simplificada (Iniciante)
+          </button>
+          <button class="btn-back" id="viewer-fav-btn" onclick="toggleCurrentFav()">☆ Favoritar</button>
+        </div>
+      </div>
+
+      <div class="song-header-card">
+        <h2 id="view-title">Título da Música</h2>
+        <div class="artist-sub" id="view-artist">Artista</div>
+        <div class="rhythm-box">
+          <span id="view-rhythm">🥁 Ritmo: Guarânia (↓ ↓ ↑ ↑ ↓ ↑)</span>
+          <span id="view-level">🟢 Nível: Super Fácil</span>
+        </div>
+      </div>
+
+      <div class="transpose-panel">
+        <div style="font-weight:800;font-size:0.9rem;color:var(--muted)">🎼 Mudar Tom:</div>
+        <div class="transpose-controls">
+          <button class="btn-tone" onclick="changeTone(-1)">- ½ Tom</button>
+          <div class="key-display" id="current-key">Tom: G</div>
+          <button class="btn-tone" onclick="changeTone(1)">+ ½ Tom</button>
+          <button class="pill-btn" title="Tom Original" onclick="resetTone()">↺</button>
+        </div>
+      </div>
+
+      <div class="diagrams-section">
+        <div class="diagrams-title">🖐️ Dicionário de Acordes desta Música (Simplificados):</div>
+        <div class="diagrams-grid" id="diagrams-grid"></div>
+      </div>
+
+      <div class="cifra-sheet">
+        <div class="cifra-content" id="cifra-content"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="bottom-bar" id="bottom-bar">
+    <div class="bottom-inner">
+      <button class="btn-scroll" id="scroll-toggle-btn" onclick="toggleAutoScroll()">▶ Rolar Tela</button>
+      <div class="control-pill">
+        <button class="pill-btn" onclick="changeSpeed(-1)">-</button>
+        <span class="pill-label" id="speed-label">Vel: 2x</span>
+        <button class="pill-btn" onclick="changeSpeed(1)">+</button>
+      </div>
+      <div class="control-pill">
+        <button class="pill-btn" onclick="changeFont(-2)">A-</button>
+        <span class="pill-label">Letra</span>
+        <button class="pill-btn" onclick="changeFont(2)">A+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="add-modal">
+    <div class="modal">
+      <h3>➕ Adicionar Nova Cifra Completa</h3>
+      <p style="font-size:0.84rem;color:var(--muted);margin-bottom:10px">
+        Cole abaixo uma cifra completa copiada ou teste um modelo pronto:
+      </p>
+      <div class="web-presets">
+        <button class="preset-btn" onclick="fillPreset(0)">📥 Merceditas</button>
+        <button class="preset-btn" onclick="fillPreset(1)">📥 Ainda Ontem Chorei de Saudade</button>
+        <button class="preset-btn" onclick="fillPreset(2)">📥 Romaria</button>
+      </div>
+      <div class="form-group">
+        <label>Nome da Música *</label>
+        <input type="text" id="new-title" placeholder="Ex: Telefone Mudo" />
+      </div>
+      <div class="form-group">
+        <label>Cantor ou Dupla *</label>
+        <input type="text" id="new-artist" placeholder="Ex: Trio Parada Dura" />
+      </div>
+      <div style="display:flex;gap:10px">
+        <div class="form-group" style="flex:1">
+          <label>Tom Original</label>
+          <select id="new-key">
+            <option value="G">G (Sol)</option>
+            <option value="C">C (Dó)</option>
+            <option value="D">D (Ré)</option>
+            <option value="A">A (Lá)</option>
+            <option value="E">E (Mi)</option>
+            <option value="Am">Am (Lá menor)</option>
+            <option value="Em">Em (Mi menor)</option>
+            <option value="Dm">Dm (Ré menor)</option>
+          </select>
+        </div>
+        <div class="form-group" style="flex:1">
+          <label>Categoria</label>
+          <select id="new-cat">
+            <option value="Modão Raiz">Modão Raiz</option>
+            <option value="Anos 90/2000">Anos 90/2000</option>
+            <option value="Universitário">Universitário</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Ritmo / Batida sugerida</label>
+        <input type="text" id="new-rhythm" value="Guarânia (↓ ↓ ↑ ↑ ↓ ↑)" />
+      </div>
+      <div class="form-group">
+        <label>Cifra e Letra Completas (coloque os acordes na linha acima da letra) *</label>
+        <textarea id="new-cifra" placeholder="G                    D&#10;Escreva os acordes acima da letra..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeAddModal()">Cancelar</button>
+        <button class="btn-primary" onclick="saveNewSong()">💾 Salvar no App</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function setupPWA() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ea580c"/><stop offset="100%" stop-color="#dc2626"/></linearGradient></defs>
+        <rect width="512" height="512" rx="110" fill="url(#g)"/>
+        <circle cx="256" cy="264" r="145" fill="none" stroke="#fffbeb" stroke-width="18" opacity="0.9"/>
+        <path d="M236 86h40v114c32 12 56 42 56 78 0 48-34 92-76 92s-76-44-76-92c0-36 24-66 56-78V86z" fill="#fbbf24" stroke="#7c2d12" stroke-width="10"/>
+        <circle cx="256" cy="264" r="28" fill="#7c2d12"/>
+        <circle cx="364" cy="144" r="18" fill="#fffbeb"/>
+        <path d="M382 144V94l36-12v50" fill="none" stroke="#fffbeb" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`;
+      const iconUrl = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svgIcon)));
+      document.getElementById("apple-icon").href = iconUrl;
+
+      const manifest = {
+        name: "Voz & Violão — Cifras Simplificadas",
+        short_name: "Voz & Violão",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#fffbeb",
+        theme_color: "#ea580c",
+        icons: [{ src: iconUrl, sizes: "512x512", type: "image/svg+xml" }]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
+      document.getElementById("pwa-manifest").href = URL.createObjectURL(blob);
+    })();
+
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById("install-pwa-btn").style.display = "flex";
+    });
+
+    async function installPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById("install-pwa-btn").style.display = "none";
+    }
+
+    function openSimplifiedSearch(baseTerm) {
+      const sourceEl = document.getElementById("web-source-select");
+      const source = sourceEl ? sourceEl.value : "google";
+      const cleanTerm = (baseTerm || "").trim();
+
+      const query = cleanTerm
+        ? `${cleanTerm} cifra simplificada iniciante violão`
+        : "cifra simplificada iniciante sertanejo violão";
+
+      const url = source === "cifraclub"
+        ? `https://www.cifraclub.com.br/?q=${encodeURIComponent(query)}`
+        : `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function searchBeginnerSimplified() {
+      const typed = document.getElementById("search-input").value.trim();
+      openSimplifiedSearch(typed);
+    }
+
+    function searchCurrentSongBeginner() {
+      if (!currentSong) return;
+      openSimplifiedSearch(`${currentSong.title} ${currentSong.artist}`);
+    }
+
+    const CHORD_SHAPES = {
+      "C":   [-1, 3, 2, 0, 1, 0],
+      "C7":  [-1, 3, 2, 3, 1, 0],
+      "D":   [-1, -1, 0, 2, 3, 2],
+      "D7":  [-1, -1, 0, 2, 1, 2],
+      "Dm":  [-1, -1, 0, 2, 3, 1],
+      "E":   [0, 2, 2, 1, 0, 0],
+      "E7":  [0, 2, 0, 1, 0, 0],
+      "Em":  [0, 2, 2, 0, 0, 0],
+      "F":   [1, 3, 3, 2, 1, 1],
+      "F#m": [2, 4, 4, 2, 2, 2],
+      "G":   [3, 2, 0, 0, 3, 3],
+      "G7":  [3, 2, 0, 0, 0, 1],
+      "Gm":  [3, 5, 5, 3, 3, 3],
+      "A":   [-1, 0, 2, 2, 2, 0],
+      "A7":  [-1, 0, 2, 0, 2, 0],
+      "Am":  [-1, 0, 2, 2, 1, 0],
+      "B":   [-1, 2, 4, 4, 4, 2],
+      "B7":  [-1, 2, 1, 2, 0, 2],
+      "Bm":  [-1, 2, 4, 4, 3, 2],
+      "Bb":  [-1, 1, 3, 3, 3, 1],
+      "C#m": [-1, 4, 6, 6, 5, 4],
+      "F#":  [2, 4, 4, 3, 2, 2],
+      "G#m": [4, 6, 6, 4, 4, 4],
+      "Eb":  [-1, -1, 1, 3, 4, 3],
+      "Ab":  [4, 6, 6, 5, 4, 4]
+    };
+
+    function renderChordSVG(chordName) {
+      const clean = chordName.replace(/maj|7M|9|4|\(.*?\)/g, "");
+      const frets = CHORD_SHAPES[chordName] || CHORD_SHAPES[clean] || [0, 2, 2, 1, 0, 0];
+      const activeFrets = frets.filter(f => f > 0);
+      const minFret = activeFrets.length ? Math.min(...activeFrets) : 1;
+      const baseFret = minFret > 3 ? minFret : 1;
+
+      let svg = `<svg width="76" height="92" viewBox="0 0 76 92">`;
+      if (baseFret === 1) {
+        svg += `<rect x="14" y="14" width="50" height="4" fill="#1c1917"/>`;
+      } else {
+        svg += `<text x="2" y="27" font-size="10" font-weight="bold" fill="#c2410c">${baseFret}ª</text>`;
+      }
+      for (let i = 0; i <= 4; i++) {
+        const y = 16 + i * 16;
+        svg += `<line x1="14" y1="${y}" x2="64" y2="${y}" stroke="#a8a29e" stroke-width="1.2"/>`;
+      }
+      for (let s = 0; s < 6; s++) {
+        const x = 14 + s * 10;
+        svg += `<line x1="${x}" y1="16" x2="${x}" y2="80" stroke="#78716c" stroke-width="1.2"/>`;
+        const f = frets[s];
+        if (f === -1) {
+          svg += `<text x="${x}" y="11" text-anchor="middle" font-size="10" font-weight="bold" fill="#dc2626">×</text>`;
+        } else if (f === 0) {
+          svg += `<circle cx="${x}" cy="8" r="3" fill="none" stroke="#15803d" stroke-width="1.5"/>`;
+        } else {
+          const relFret = f - baseFret + 1;
+          if (relFret >= 1 && relFret <= 4) {
+            const cy = 16 + (relFret - 0.5) * 16;
+            svg += `<circle cx="${x}" cy="${cy}" r="4.5" fill="#ea580c"/>`;
+          }
+        }
+      }
+      svg += `</svg>`;
+      return svg;
+    }
+
+    const COMPLETE_SONGS = [
+      {
+        title: "Evidências",
+        artist: "Chitãozinho & Xororó",
+        key: "E",
+        cat: "Anos 90/2000",
+        level: "Fácil",
+        rhythm: "Balada Sertaneja (↓ ↓ ↑ ↑ ↓ ↑)",
+        cifra: `[Intro] E  B  C#m  A  B
+
+[Primeira Parte]
+E                              B
+Quando eu digo que deixei de te amar
+           C#m
+É porque eu te amo
+A                            F#m
+Quando eu digo que não quero mais você
+              B
+É porque eu te quero
+
+[Pré-Refrão]
+       A                  B
+Eu tenho medo de te dar meu coração
+      E                  C#m
+E confessar que eu estou em tuas mãos
+      F#m                 B
+Mas não posso imaginar o que vai ser de mim
+              E     E7
+Se eu te perder um dia
+
+[Refrão]
+   A
+E nessa loucura de dizer que não te quero
+   E
+Vou negando as aparências, disfarçando as evidências
+   B
+Mas pra que viver fingindo, se eu não posso enganar
+        E          E7
+Meu coração? Eu sei que te amo!
+
+[Segunda Parte]
+E                              B
+Chega de mentiras, de negar o meu desejo
+           C#m
+Eu te quero mais que tudo, eu preciso do seu beijo
+A                            F#m
+Entre a razão e a emoção, o meu peito escolheu
+              B
+Ficar junto de você, pois o meu mundo é teu
+
+[Refrão Final]
+   A
+E nessa loucura de dizer que não te quero
+   E
+Vou negando as aparências, disfarçando as evidências
+   B
+Mas pra que viver fingindo, se eu não posso enganar
+        E          A     E
+Meu coração? Eu sei que te amo!
+
+[Final]
+A         B         E
+Eu sei que te amo!`
+      },
+      {
+        title: "Boate Azul",
+        artist: "Bruno & Marrone",
+        key: "Am",
+        cat: "Modão Raiz",
+        level: "Super Fácil",
+        rhythm: "Guarânia (↓ ↓ ↑ ↑ ↓ ↑)",
+        cifra: `[Intro] Am  G  F  E
+
+Am                          G
+Doente de amor procurei remédio na vida noturna
+F                               E
+Com a flor da noite em uma boate aqui na zona sul
+Am                          G
+A dor do amor é com outro amor que a gente cura
+F                               E
+Vim curar a dor deste mal de amor na boate azul
+
+[Refrão]
+     Am                     Dm
+E quando a noite vai se agonizando no clarão da aurora
+     G                      C              E
+Os integrantes da vida noturna já foram dormir
+     Am                     Dm
+E a dama da noite que estava comigo também foi embora
+     E                      Am
+Fecharam-se as portas, sozinho de novo tive que sair
+
+[Segunda Parte]
+Am                          G
+Não importa onde ela esteja, eu só sei que ela está
+F                               E
+Num mundo diferente do meu, longe do meu olhar
+Am                          G
+Mas a lembrança daquela noite não vai se apagar
+F                               E
+Na boate azul meu coração ficou a chorar
+
+[Refrão Final]
+     Am                     Dm
+E quando a noite vai se agonizando no clarão da aurora
+     G                      C              E
+Os integrantes da vida noturna já foram dormir
+     Am                     Dm
+E a dama da noite que estava comigo também foi embora
+     E                      Am
+Fecharam-se as portas, sozinho de novo tive que sair
+
+[Final]
+E          Am
+Tive que sair`
+      },
+      {
+        title: "Fio de Cabelo",
+        artist: "Chitãozinho & Xororó",
+        key: "G",
+        cat: "Modão Raiz",
+        level: "Super Fácil",
+        rhythm: "Guarânia (↓ ↓ ↑ ↑ ↓ ↑)",
+        cifra: `[Intro] G  D  C  G
+
+G                                       D
+Quando a gente ama qualquer coisa serve para relembrar
+                                        G
+Um vestido velho da mulher amada tem muito valor
+          G7                            C
+Aquele restinho do perfume dela que ficou no frasco
+          G              D              G
+Sobre a penteadeira mostrando que o quarto já foi cenário de um grande amor
+
+[Refrão]
+          D                             G
+E hoje o que encontrei me deixou mais triste
+          D                             G
+Um pedacinho dela que existe, um fio de cabelo no meu paletó
+          G7                            C
+Lembrei de tudo entre nós, do amor vivido
+          G              D              G
+Aquele fio de cabelo comprido já esteve grudado em nosso suor
+
+[Segunda Parte]
+G                                       D
+A saudade aperta quando a noite cai e o silêncio vem
+                                        G
+Cada canto lembra o jeito carinhoso que ela sabia amar
+          G7                            C
+Não adianta tentar disfarçar a mágoa que o peito tem
+          G              D              G
+Sem o calor do seu abraço eu não consigo mais descansar
+
+[Refrão Final]
+          D                             G
+E hoje o que encontrei me deixou mais triste
+          D                             G
+Um pedacinho dela que existe, um fio de cabelo no meu paletó
+          G7                            C
+Lembrei de tudo entre nós, do amor vivido
+          G              D              G
+Aquele fio de cabelo comprido já esteve grudado em nosso suor
+
+[Final]
+C         G    D    G
+Em nosso suor`
+      },
+      {
+        title: "Telefone Mudo",
+        artist: "Trio Parada Dura",
+        key: "G",
+        cat: "Modão Raiz",
+        level: "Super Fácil",
+        rhythm: "Guarânia (↓ ↓ ↑ ↑ ↓ ↑)",
+        cifra: `[Intro] G  D  G
+
+G                                       D
+Eu quero que risque o meu nome da sua agenda
+                                        G
+Esqueça o meu telefone, não me ligue mais
+          G7                            C
+Porque já estou cansado de ser o remédio
+          D                             G
+Pra curar o seu tédio quando seus amores não lhe satisfaz
+
+[Refrão]
+          D                             G
+Cansei de ser o seu pano de prato
+          D                             G
+De hoje em diante, pode me esquecer
+          G7                            C
+O meu telefone vai ficar mudo
+          D                             G
+Você vai ligar e eu não vou atender
+
+[Segunda Parte]
+G                                       D
+Você só me procura quando está chorando
+                                        G
+Quando o seu coração volta a se machucar
+          G7                            C
+Mas o meu sentimento não é brinquedo
+          D                             G
+E essa história triste agora vai acabar
+
+[Refrão Final]
+          D                             G
+Cansei de ser o seu pano de prato
+          D                             G
+De hoje em diante, pode me esquecer
+          G7                            C
+O meu telefone vai ficar mudo
+          D                             G
+Você vai ligar e eu não vou atender
+
+[Final]
+C         D         G
+Eu não vou atender`
+      },
+      {
+        title: "Tocando em Frente",
+        artist: "Almir Sater",
+        key: "G",
+        cat: "Modão Raiz",
+        level: "Super Fácil",
+        rhythm: "Toada / Dedilhado Simples (↓ ↑ ↓ ↑)",
+        cifra: `[Intro] G  C  G  D
+
+G                        C
+Ando devagar porque já tive pressa
+           G                        D
+E levo esse sorriso porque já chorei demais
+G                        C
+Hoje me sinto mais forte, mais feliz, quem sabe
+           G                        D            G
+Só levo a certeza de que muito pouco sei, ou nada sei
+
+[Refrão]
+C                        D
+Conhecer as manhas e as manhãs
+G                        Em
+O sabor das massas e das maçãs
+C                        D
+É preciso amor pra poder pulsar
+G                        Em
+É preciso paz pra poder sorrir
+C                        D            G
+É preciso a chuva para florir
+
+[Segunda Parte]
+G                        C
+Todo mundo ama um dia, todo mundo chora
+           G                        D
+Um dia a gente chega e no outro vai embora
+G                        C
+Cada um de nós compõe a sua própria história
+           G                        D            G
+Cada ser em si carrega o dom de ser capaz e ser feliz
+
+[Refrão Final]
+C                        D
+Conhecer as manhas e as manhãs
+G                        Em
+O sabor das massas e das maçãs
+C                        D
+É preciso amor pra poder pulsar
+G                        Em
+É preciso paz pra poder sorrir
+C                        D            G
+É preciso a chuva para florir
+
+[Final]
+C         D         G
+É preciso a chuva para florir`
+      },
+      {
+        title: "Dormi na Praça",
+        artist: "Bruno & Marrone",
+        key: "G",
+        cat: "Anos 90/2000",
+        level: "Super Fácil",
+        rhythm: "Balada Romântica (↓ ↓ ↑ ↑ ↓ ↑)",
+        cifra: `[Intro] G  D  Em  C  D
+
+G                     D
+Caminhei sozinho pela rua
+Em                    Bm
+Falei com as estrelas e com a lua
+C                     G
+Deitei no banco da praça tentando esquecer
+Am                    D
+Adormeci e sonhei com você
+
+[Refrão]
+G                     D
+No sonho você veio e me abraçou
+Em                    Bm
+E me disse coisas que eu tanto queria ouvir
+C                     G
+Quando acordei, o guarda me chamou
+Am             D      G
+Seu guarda, eu não sou vagabundo, eu não sou delinquente!
+
+[Segunda Parte]
+G                     D
+Eu só tô sofrendo por causa de um amor
+Em                    Bm
+Que judiou demais do meu coração
+C                     G
+Se você quiser pode até me levar
+Am                    D
+Mas a minha dor não tem explicação
+
+[Refrão Final]
+G                     D
+No sonho você veio e me abraçou
+Em                    Bm
+E me disse coisas que eu tanto queria ouvir
+C                     G
+Quando acordei, o guarda me chamou
+Am             D      G
+Seu guarda, eu não sou vagabundo, eu não sou delinquente!
+
+[Final]
+C         D         G
+Eu não sou delinquente!`
+      },
+      {
+        title: "É o Amor",
+        artist: "Zezé Di Camargo & Luciano",
+        key: "G",
+        cat: "Anos 90/2000",
+        level: "Super Fácil",
+        rhythm: "Balada Sertaneja (↓ ↓ ↑ ↑ ↓ ↑)",
+        cifra: `[Intro] G  Em  C  D
+
+G                          Em
+Eu não vou negar que sou louco por você
+C                          D
+Tô maluco pra te ver, eu não vou negar
+G                          Em
+Eu não vou negar, sem você tudo é saudade
+C                          D
+Você traz felicidade, eu não vou negar
+
+[Refrão]
+G                          Em
+É o amor que mexe com minha cabeça e me deixa assim
+C                          D
+Que faz eu pensar em você e esquecer de mim
+G                          Em
+Que faz eu esquecer que a vida é feita pra viver
+C               D          G
+É o amor que veio como um tiro certo no meu coração
+
+[Segunda Parte]
+G                          Em
+Não tem como fugir dessa paixão que chegou
+C                          D
+E mudou de uma vez o rumo da minha vida
+G                          Em
+Onde quer que eu vá, levo o teu cheiro e a tua voz
+C                          D
+Você é a minha paz, a minha estrada preferida
+
+[Refrão Final]
+G                          Em
+É o amor que mexe com minha cabeça e me deixa assim
+C                          D
+Que faz eu pensar em você e esquecer de mim
+G                          Em
+Que faz eu esquecer que a vida é feita pra viver
+C               D          G
+É o amor que veio como um tiro certo no meu coração
+
+[Final]
+C         D         G
+No meu coração`
+      },
+      {
+        title: "Entre Tapas e Beijos",
+        artist: "Leandro & Leonardo",
+        key: "A",
+        cat: "Anos 90/2000",
+        level: "Super Fácil",
+        rhythm: "Guarânia (↓ ↓ ↑ ↑ ↓ ↑)",
+        cifra: `[Intro] A  E  A
+
+A                                   E
+Perguntaram pra mim se ainda gosto dela
+                                    A
+Respondi tenho ódio e morro de amor por ela
+          A7                        D
+Hoje mesmo fizemos as pazes depois de uma briga
+          E                         A
+Ela foi embora dizendo que nunca mais volta
+
+[Refrão]
+          E                         A
+É assim, entre tapas e beijos, é ódio, é desejo
+          E                         A
+É sonho, é ternura, um casal que se ama até mesmo na cama
+          A7                        D
+Provoca loucuras e assim vou vivendo
+          E                         A
+Sofrendo e querendo esse amor doentio
+
+[Segunda Parte]
+A                                   E
+Quando ela sai, eu juro que não vou atender
+                                    A
+Mas basta o telefone tocar que eu corro a dizer
+          A7                        D
+Que o meu coração bate forte quando ela sorri
+          E                         A
+E eu não sei viver sem ela aqui
+
+[Refrão Final]
+          E                         A
+É assim, entre tapas e beijos, é ódio, é desejo
+          E                         A
+É sonho, é ternura, um casal que se ama até mesmo na cama
+          A7                        D
+Provoca loucuras e assim vou vivendo
+          E                         A
+Sofrendo e querendo esse amor doentio
+
+[Final]
+D         E         A
+Esse amor doentio`
+      },
+      {
+        title: "Chalana",
+        artist: "Almir Sater / Sérgio Reis",
+        key: "C",
+        cat: "Modão Raiz",
+        level: "Super Fácil",
+        rhythm: "Chamamé / Guarânia (↓ ↓ ↑ ↑ ↓ ↑)",
+        cifra: `[Intro] C  G  C
+
+C                                   G
+Lá vai uma chalana bem longe se vai
+                                    C
+Navegando no remanso do rio Paraguai
+          C7                        F
+Oh! Chalana sem querer tu aumentas minha dor
+          G                         C
+Nessas águas tão serenas vai levando meu amor
+
+[Refrão]
+          G                         C
+E assim ela se foi, nem de mim se despediu
+          G                         C
+A chalana vai sumindo na curva lá do rio
+          C7                        F
+E se ela vai magoada, eu bem sei que tem razão
+          G                         C
+Fui ingrato, eu feri o seu pobre coração
+
+[Segunda Parte]
+C                                   G
+Se acaso você encontrar o meu bem por lá
+                                    C
+Diga que o meu pensamento não parou de chamar
+          C7                        F
+Peça pra ela voltar e acalmar o meu peito
+          G                         C
+Que eu juro ser fiel e mudar o meu jeito
+
+[Refrão Final]
+          G                         C
+E assim ela se foi, nem de mim se despediu
+          G                         C
+A chalana vai sumindo na curva lá do rio
+          C7                        F
+E se ela vai magoada, eu bem sei que tem razão
+          G                         C
+Fui ingrato, eu feri o seu pobre coração
+
+[Final]
+F         G         C
+Seu pobre coração`
+      },
+      {
+        title: "Chico Mineiro",
+        artist: "Tonico & Tinoco",
+        key: "G",
+        cat: "Modão Raiz",
+        level: "Super Fácil",
+        rhythm: "Cururu / Moda de Viola (↓ ↑ ↓ ↑)",
+        cifra: `[Intro] G  D  G
+
+G                                   D
+Fizemos a última viagem, foi lá pro sertão de Goiás
+                                    G
+Fui eu e o Chico Mineiro, também foi o capataz
+          G7                        C
+Viajemos muitos dias pra chegar em Ouro Fino
+          D                         G
+Aonde nós passemos a noite do Divino
+
+[Refrão]
+          D                         G
+A festa estava tão boa, mas antes não tivesse ido
+          D                         G
+O Chico foi baleado por um homem desconhecido
+          G7                        C
+Larguei de comprar boiada, mataram meu companheiro
+          D                         G
+Acabou-se o som da viola, acabou-se o Chico Mineiro
+
+[Segunda Parte]
+G                                   D
+Enterrei o Chico Mineiro junto com a minha saudade
+                                    G
+E deixei no rancho velho a minha felicidade
+          G7                        C
+Agora eu sigo sozinho pelas estradas do chão
+          D                         G
+Com o nome do meu parceiro gravado no coração
+
+[Refrão Final]
+          D                         G
+A festa estava tão boa, mas antes não tivesse ido
+          D                         G
+O Chico foi baleado por um homem desconhecido
+          G7                        C
+Larguei de comprar boiada, mataram meu companheiro
+          D                         G
+Acabou-se o som da viola, acabou-se o Chico Mineiro
+
+[Final]
+C         D         G
+Acabou-se o Chico Mineiro`
+      },
+      {
+        title: "Sinônimos",
+        artist: "Chitãozinho & Xororó / Zé Ramalho",
+        key: "C",
+        cat: "Anos 90/2000",
+        level: "Fácil",
+        rhythm: "Pop Rock Rural (↓ ↓ ↑ ↑ ↓ ↑)",
+        cifra: `[Intro] C  G  Am  F
+
+C                     G
+Quanto o tempo o coração leva pra saber
+Am                    F
+Que o sinônimo de amar é sofrer
+C                     G
+No aroma de amores pode haver espinhos
+Am                    F
+É como ter mulheres e milhões e ser sozinho
+
+[Refrão]
+C                     G
+O amor é feito de paixões e quando perde a razão
+Am                    F
+Não sabe quem vai machucar
+C                     G
+Quem ama nunca sente medo de contar o seu segredo
+Am                    F
+Sinônimo de amor é amar
+
+[Segunda Parte]
+C                     G
+Pode o tempo passar e a estrada mudar
+Am                    F
+A saudade é um laço que não quer soltar
+C                     G
+Cada passo dado traz uma lição
+Am                    F
+E o amor verdadeiro fica no coração
+
+[Refrão Final]
+C                     G
+O amor é feito de paixões e quando perde a razão
+Am                    F
+Não sabe quem vai machucar
+C                     G
+Quem ama nunca sente medo de contar o seu segredo
+Am                    F
+Sinônimo de amor é amar
+
+[Final]
+F         G         C
+Sinônimo de amor é amar`
+      },
+      {
+        title: "Largado às Traças",
+        artist: "Zé Neto & Cristiano",
+        key: "G",
+        cat: "Universitário",
+        level: "Super Fácil",
+        rhythm: "Arrocha / Sertanejo Universitário (↓ ↑ ↓ ↑)",
+        cifra: `[Intro] G  D  Em  C
+
+G                     D
+Olha eu aqui de novo, nesse bar
+Em                    C
+Bebendo e chorando por você
+G                     D
+O garçom já sabe o que eu vou pedir
+Em                    C
+Desce mais uma que hoje eu vou beber
+
+[Refrão]
+G                     D
+Tô largado às traças, tô bebendo todas
+Em                    C
+Tô sofrendo por quem não merece
+G                     D
+Cada copo que desce é uma lágrima que cai
+Em                    C
+E a saudade só cresce, só cresce
+
+[Segunda Parte]
+G                     D
+Eu tentei te esquecer, mas não deu certo
+Em                    C
+Seu nome tá gravado em todo lugar
+G                     D
+Se você resolver voltar um dia
+Em                    C
+Sabe onde é que eu tô pra te encontrar
+
+[Refrão Final]
+G                     D
+Tô largado às traças, tô bebendo todas
+Em                    C
+Tô sofrendo por quem não merece
+G                     D
+Cada copo que desce é uma lágrima que cai
+Em                    C
+E a saudade só cresce, só cresce
+
+[Final]
+C         D         G
+E a saudade só cresce`
+      },
+      {
+        title: "Infiel",
+        artist: "Marília Mendonça",
+        key: "Am",
+        cat: "Universitário",
+        level: "Super Fácil",
+        rhythm: "Arrocha Lento (↓ ↓ ↑ ↑ ↓ ↑)",
+        cifra: `[Intro] Am  F  C  G
+
+Am                    F
+Isso não é uma disputa, eu não quero te provocar
+C                     G
+Descobri faz um ano e tô te procurando pra poder falar
+Am                    F
+Que a mulher da sua vida aqui já não mora mais
+C                     G
+Você vai ter que escolher entre ela e a paz
+
+[Refrão]
+Am                    F
+Iêêê, infiel! Eu quero ver você morar num motel
+C                     G
+Estou te expulsando do meu coração
+Am                    F
+Assuma as consequências dessa traição
+
+[Segunda Parte]
+Am                    F
+A porta está aberta, pode pegar suas coisas e ir
+C                     G
+Eu já cansei de chorar por quem só soube mentir
+Am                    F
+A minha paz vale muito mais do que o seu perdão
+C                     G
+Vai embora e leva junto a sua ilusão
+
+[Refrão Final]
+Am                    F
+Iêêê, infiel! Eu quero ver você morar num motel
+C                     G
+Estou te expulsando do meu coração
+Am                    F
+Assuma as consequências dessa traição
+
+[Final]
+C         G         Am
+Assuma as consequências dessa traição`
+      },
+      {
+        title: "Medo Bobo",
+        artist: "Maiara & Maraisa",
+        key: "C",
+        cat: "Universitário",
+        level: "Super Fácil",
+        rhythm: "Batida Pop Sertaneja (↓ ↓ ↑ ↑ ↓ ↑)",
+        cifra: `[Intro] C  G  Am  F
+
+C                     G
+Ah, esse tom de voz eu reconheço
+Am                    F
+Mistura de medo e desejo
+C                     G
+Tô aplaudindo a sua coragem de me ligar
+Am                    F
+Eu pensei que só eu tava morrendo de saudade
+
+[Refrão]
+C                     G
+E na hora que eu te beijei, foi melhor do que eu imaginei
+Am                    F
+Se eu soubesse tinha feito antes, no fundo sempre fomos bons amantes
+C                     G
+É o fim daquele medo bobo
+
+[Segunda Parte]
+C                     G
+Não precisa mais disfarçar nem ter receio
+Am                    F
+O que a gente sente não dá pra esconder
+C                     G
+Vem matar essa vontade que ficou no peito
+Am                    F
+Que o meu coração só quer você
+
+[Refrão Final]
+C                     G
+E na hora que eu te beijei, foi melhor do que eu imaginei
+Am                    F
+Se eu soubesse tinha feito antes, no fundo sempre fomos bons amantes
+C                     G
+É o fim daquele medo bobo
+
+[Final]
+Am        F         C
+É o fim daquele medo bobo`
+      },
+      {
+        title: "Pense em Mim",
+        artist: "Leandro & Leonardo",
+        key: "G",
+        cat: "Anos 90/2000",
+        level: "Super Fácil",
+        rhythm: "Balada Sertaneja (↓ ↓ ↑ ↑ ↓ ↑)",
+        cifra: `[Intro] G  Em  C  D
+
+G                     Em
+Em vez de você ficar pensando nele
+C                     D
+Em vez de você viver chorando por ele
+G                     Em
+Pense em mim, chore por mim
+C                     D
+Liga pra mim, não, não ligue pra ele
+
+[Refrão]
+G                     Em
+Pra ele! Não chore por ele!
+C                     D
+Se lembre que eu há muito tempo te amo
+G                     Em
+Te amo, te amo, quero fazer você feliz
+
+[Segunda Parte]
+G                     Em
+Ele não te dá o valor que você merece
+C                     D
+E o meu amor por você nunca esmorece
+G                     Em
+Deixa a tristeza de lado e vem me abraçar
+C                     D
+Que a nossa história agora vai começar
+
+[Refrão Final]
+G                     Em
+Pra ele! Não chore por ele!
+C                     D
+Se lembre que eu há muito tempo te amo
+G                     Em
+Te amo, te amo, quero fazer você feliz
+
+[Final]
+C         D         G
+Quero fazer você feliz`
+      },
+      {
+        title: "Merceditas",
+        artist: "Belmonte & Amaraí",
+        key: "Am",
+        cat: "Modão Raiz",
+        level: "Super Fácil",
+        rhythm: "Chamamé (↓ ↓ ↑ ↑ ↓ ↑)",
+        cifra: `[Intro] Am  E  Am
+
+Am                          E
+Que doce encanto tem a minha Merceditas
+                            Am
+A flor mais linda do meu pago onde nasci
+             A7             Dm
+A quem eu dei todo meu amor sem condição
+            Am         E            Am
+E hoje eu canto recordando a minha dor
+
+[Refrão]
+             A7             Dm
+Merceditas, você foi a minha luz
+            Am         E            Am
+E hoje deixa o meu caminho tão sombrio
+            A7             Dm
+Mas no peito guardo a doce lembrança
+            Am         E            Am
+Daquela tarde junto ao velho rio
+
+[Final]
+Dm        E         Am
+Junto ao velho rio`
+      },
+      {
+        title: "Ainda Ontem Chorei de Saudade",
+        artist: "João Mineiro & Marciano",
+        key: "G",
+        cat: "Modão Raiz",
+        level: "Super Fácil",
+        rhythm: "Guarânia (↓ ↓ ↑ ↑ ↓ ↑)",
+        cifra: `[Intro] G  D  G
+
+G                                   D
+Você me pede na carta que eu desapareça
+                                    G
+Que eu nunca mais te procure, pra sempre te esqueça
+          G7                        C
+Posso fazer sua vontade, atender seu pedido
+          D                         G
+Mas esquecer é bobagem, você está sempre comigo
+
+[Refrão]
+          D                         G
+Ainda ontem chorei de saudade
+          D                         G
+E o meu pranto rolou pelo chão
+          G7                        C
+Sem o teu carinho a vida não tem graça
+          D                         G
+E é você quem manda no meu coração
+
+[Final]
+C         D         G
+No meu coração`
+      },
+      {
+        title: "Romaria",
+        artist: "Renato Teixeira",
+        key: "D",
+        cat: "Modão Raiz",
+        level: "Fácil",
+        rhythm: "Toada (↓ ↓ ↑ ↑ ↓ ↑)",
+        cifra: `[Intro] D  A  Bm  G  A  D
+
+D                     A
+É de sonho e de pó, o destino de um só
+Bm                    F#m
+Feito eu perdido em pensamentos sobre o meu cavalo
+G                     D
+É de laço e de nó, de gibeira o jiló
+E7                    A
+Dessa vida cumprida a sol
+
+[Refrão]
+D                     G
+Sou caipira, Pirapora, Nossa Senhora de Aparecida
+D            A        D
+Ilumina a mina escura e funda o trem da minha vida
+
+[Segunda Parte]
+D                     A
+O meu pai foi peão, minha casa é um rincão
+Bm                    F#m
+Coração de caboclo é que nem o chão de terra batida
+G                     D
+Violeiro não tem pouso, não tem hora marcada
+E7                    A
+Vai levando a cantoria pela longa estrada
+
+[Refrão Final]
+D                     G
+Sou caipira, Pirapora, Nossa Senhora de Aparecida
+D            A        D
+Ilumina a mina escura e funda o trem da minha vida
+
+[Final]
+G         A         D
+Funda o trem da minha vida`
+      }
+    ];
+
+    let allSongs = [];
+    let favorites = JSON.parse(localStorage.getItem("sf_favorites") || "[]");
+    let customSongs = JSON.parse(localStorage.getItem("sf_custom_songs") || "[]");
+    let currentCategory = "Todos";
+    let searchQuery = "";
+
+    let currentSong = null;
+    let transposeSteps = 0;
+    let fontSize = 16;
+    let isScrolling = false;
+    let scrollSpeed = 2;
+    let scrollTimer = null;
+
+    function init() {
+      const baseSongs = COMPLETE_SONGS.map((s, idx) => ({
+        id: idx + 1,
+        ...s,
+        custom: false
+      }));
+      allSongs = [...customSongs, ...baseSongs];
+      updateSubtitle();
+      renderSongList();
+    }
+
+    function updateSubtitle() {
+      document.getElementById("header-subtitle").textContent = `${allSongs.length} Cifras Simplificadas`;
+    }
+
+    function getFilteredSongs() {
+      return allSongs.filter(song => {
+        const matchesCat =
+          currentCategory === "Todos" ? true :
+          currentCategory === "Favoritas" ? favorites.includes(song.id) :
+          currentCategory === "Adicionadas" ? song.custom === true :
+          song.cat === currentCategory;
+
+        if (!matchesCat) return false;
+        if (!searchQuery) return true;
+
+        const q = searchQuery.toLowerCase();
+        return song.title.toLowerCase().includes(q) || song.artist.toLowerCase().includes(q);
+      });
+    }
+
+    function renderSongList() {
+      const filtered = getFilteredSongs();
+      const listEl = document.getElementById("song-list");
+
+      document.getElementById("results-count").textContent =
+        `Mostrando ${filtered.length} ${filtered.length === 1 ? "música" : "músicas"}`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div style="grid-column:1/-1;background:white;padding:24px;border-radius:18px;text-align:center;color:var(--muted);font-weight:700;">Nenhuma música encontrada para esse filtro.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((song, idx) => {
+        const isFav = favorites.includes(song.id);
+        return `
+          <div class="song-card" onclick="openSong(${song.id})">
+            <div class="song-num">#${idx + 1}</div>
+            <div class="song-info">
+              <div class="song-title">${escapeHtml(song.title)}</div>
+              <div class="song-artist">${escapeHtml(song.artist)}</div>
+              <div class="song-badges">
+                <span class="badge badge-key">Tom: ${song.key}</span>
+                <span class="badge badge-easy">${song.level}</span>
+                <span class="badge badge-cat">${song.cat}</span>
+                ${song.custom ? '<span class="badge badge-custom">🌐 Adicionada</span>' : ''}
+              </div>
+            </div>
+            <button class="fav-btn" onclick="event.stopPropagation(); toggleFav(${song.id})">
+              ${isFav ? "⭐" : "☆"}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setCategory(cat, btnEl) {
+      currentCategory = cat;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderSongList();
+    }
+
+    function handleSearch() {
+      const input = document.getElementById("search-input");
+      searchQuery = input.value.trim();
+      document.getElementById("clear-search").style.display = searchQuery ? "block" : "none";
+      renderSongList();
+    }
+
+    function clearSearch() {
+      document.getElementById("search-input").value = "";
+      searchQuery = "";
+      document.getElementById("clear-search").style.display = "none";
+      renderSongList();
+    }
+
+    function toggleFav(id) {
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(f => f !== id);
+      } else {
+        favorites.push(id);
+      }
+      localStorage.setItem("sf_favorites", JSON.stringify(favorites));
+      renderSongList();
+      if (currentSong && currentSong.id === id) {
+        updateViewerFavBtn();
+      }
+    }
+
+    const NOTES_SHARP = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+    const FLAT_TO_SHARP = { "Db": "C#", "Eb": "D#", "Gb": "F#", "Ab": "G#", "Bb": "A#" };
+
+    function transposeChord(chord, steps) {
+      return chord.replace(/^([A-G][#b]?)(.*)$/, (_, root, suffix) => {
+        const normalized = FLAT_TO_SHARP[root] || root;
+        const idx = NOTES_SHARP.indexOf(normalized);
+        if (idx === -1) return chord;
+        const newIdx = (idx + steps + 120) % 12;
+        return NOTES_SHARP[newIdx] + suffix;
+      });
+    }
+
+    function isChordLine(line) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith("[") || trimmed.startsWith("💡")) return false;
+      const tokens = trimmed.split(/\s+/);
+      const chordRegex = /^[A-G][#b]?(m|maj|min|dim|aug|sus|add)?[0-9]*(\([0-9#b]+\))?(\/[A-G][#b]?)?$/;
+      const chordCount = tokens.filter(t => chordRegex.test(t)).length;
+      return chordCount > 0 && (chordCount / tokens.length) >= 0.5;
+    }
+
+    function processCifra(rawText, steps) {
+      const lines = rawText.split("\n");
+      const foundChords = new Set();
+
+      const htmlLines = lines.map(line => {
+        const escaped = escapeHtml(line);
+        if (escaped.trim().startsWith("[") && escaped.trim().endsWith("]")) {
+          return `<span class="section-tag">${escaped.trim()}</span>`;
+        }
+        if (isChordLine(line)) {
+          const transposedLine = line.replace(/\b([A-G][#b]?(?:m|maj|min|dim|aug|sus|add)?[0-9]*(?:\([0-9#b]+\))?(?:\/[A-G][#b]?)?)\b/g, (match) => {
+            const newChord = transposeChord(match, steps);
+            foundChords.add(newChord.split("/")[0]);
+            return newChord;
+          });
+          return `<span class="chord-line">${escapeHtml(transposedLine)}</span>`;
+        }
+        return escaped;
+      });
+
+      return {
+        html: htmlLines.join("\n"),
+        chords: Array.from(foundChords)
+      };
+    }
+
+    function openSong(id) {
+      currentSong = allSongs.find(s => s.id === id);
+      if (!currentSong) return;
+
+      transposeSteps = 0;
+      stopAutoScroll();
+
+      document.getElementById("home-view").style.display = "none";
+      document.getElementById("viewer-view").classList.add("active");
+      document.getElementById("bottom-bar").classList.add("active");
+
+      document.getElementById("view-title").textContent = currentSong.title;
+      document.getElementById("view-artist").textContent = currentSong.artist;
+      document.getElementById("view-rhythm").textContent = "🥁 Ritmo: " + currentSong.rhythm;
+      document.getElementById("view-level").textContent = "🟢 Nível: " + currentSong.level;
+
+      updateViewerFavBtn();
+      renderViewerCifra();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      stopAutoScroll();
+      document.getElementById("viewer-view").classList.remove("active");
+      document.getElementById("bottom-bar").classList.remove("active");
+      document.getElementById("home-view").style.display = "block";
+      currentSong = null;
+    }
+
+    function updateViewerFavBtn() {
+      const isFav = favorites.includes(currentSong.id);
+      document.getElementById("viewer-fav-btn").textContent = isFav ? "⭐ Favoritada" : "☆ Favoritar";
+    }
+
+    function toggleCurrentFav() {
+      if (currentSong) toggleFav(currentSong.id);
+    }
+
+    function changeTone(delta) {
+      transposeSteps += delta;
+      renderViewerCifra();
+    }
+
+    function resetTone() {
+      transposeSteps = 0;
+      renderViewerCifra();
+    }
+
+    function renderViewerCifra() {
+      const newKey = transposeChord(currentSong.key, transposeSteps);
+      document.getElementById("current-key").textContent = `Tom: ${newKey}`;
+
+      const { html, chords } = processCifra(currentSong.cifra, transposeSteps);
+      const contentEl = document.getElementById("cifra-content");
+      contentEl.innerHTML = html;
+      contentEl.style.fontSize = fontSize + "px";
+
+      const diagramsEl = document.getElementById("diagrams-grid");
+      if (chords.length === 0) {
+        diagramsEl.innerHTML = `<span style="font-size:0.85rem;color:var(--muted)">Acordes básicos de ${newKey}</span>`;
+      } else {
+        diagramsEl.innerHTML = chords.map(ch => `
+          <div class="chord-diagram-card">
+            <div class="chord-diagram-name">${escapeHtml(ch)}</div>
+            ${renderChordSVG(ch)}
+          </div>
+        `).join("");
+      }
+    }
+
+    function changeFont(delta) {
+      fontSize = Math.min(26, Math.max(12, fontSize + delta));
+      document.getElementById("cifra-content").style.fontSize = fontSize + "px";
+    }
+
+    function toggleAutoScroll() {
+      if (isScrolling) {
+        stopAutoScroll();
+      } else {
+        startAutoScroll();
+      }
+    }
+
+    function startAutoScroll() {
+      isScrolling = true;
+      const btn = document.getElementById("scroll-toggle-btn");
+      btn.textContent = "⏸ Pausar";
+      btn.classList.add("scrolling");
+
+      scrollTimer = setInterval(() => {
+        window.scrollBy(0, 1);
+        if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 4) {
+          stopAutoScroll();
+        }
+      }, Math.max(12, 75 - scrollSpeed * 13));
+    }
+
+    function stopAutoScroll() {
+      isScrolling = false;
+      clearInterval(scrollTimer);
+      const btn = document.getElementById("scroll-toggle-btn");
+      btn.textContent = "▶ Rolar Tela";
+      btn.classList.remove("scrolling");
+    }
+
+    function changeSpeed(delta) {
+      scrollSpeed = Math.min(5, Math.max(1, scrollSpeed + delta));
+      document.getElementById("speed-label").textContent = `Vel: ${scrollSpeed}x`;
+      if (isScrolling) {
+        stopAutoScroll();
+        startAutoScroll();
+      }
+    }
+
+    const WEB_PRESETS = COMPLETE_SONGS.filter(s =>
+      ["Merceditas", "Ainda Ontem Chorei de Saudade", "Romaria"].includes(s.title)
+    );
+
+    function openAddModal() {
+      document.getElementById("add-modal").classList.add("active");
+    }
+
+    function closeAddModal() {
+      document.getElementById("add-modal").classList.remove("active");
+    }
+
+    function fillPreset(idx) {
+      const p = WEB_PRESETS[idx];
+      if (!p) return;
+      document.getElementById("new-title").value = p.title;
+      document.getElementById("new-artist").value = p.artist;
+      document.getElementById("new-key").value = p.key;
+      document.getElementById("new-cat").value = p.cat;
+      document.getElementById("new-rhythm").value = p.rhythm;
+      document.getElementById("new-cifra").value = p.cifra;
+    }
+
+    function saveNewSong() {
+      const title = document.getElementById("new-title").value.trim();
+      const artist = document.getElementById("new-artist").value.trim();
+      const key = document.getElementById("new-key").value;
+      const cat = document.getElementById("new-cat").value;
+      const rhythm = document.getElementById("new-rhythm").value.trim() || "Guarânia (↓ ↓ ↑ ↑ ↓ ↑)";
+      const cifra = document.getElementById("new-cifra").value;
+
+      if (!title || !artist || !cifra.trim()) {
+        alert("Por favor, preencha o nome da música, o artista e a cifra!");
+        return;
+      }
+
+      const newSong = {
+        id: Date.now(),
+        title,
+        artist,
+        key,
+        cat,
+        level: "Simplificada",
+        rhythm,
+        cifra,
+        custom: true
+      };
+
+      customSongs.unshift(newSong);
+      localStorage.setItem("sf_custom_songs", JSON.stringify(customSongs));
+      allSongs.unshift(newSong);
+
+      updateSubtitle();
+      renderSongList();
+      closeAddModal();
+
+      document.getElementById("new-title").value = "";
+      document.getElementById("new-artist").value = "";
+      document.getElementById("new-cifra").value = "";
+
+      openSong(newSong.id);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    init();
+  </script>
+</body>
+</html>
